@@ -4,10 +4,13 @@ Mathias Hanauer, Yuri Aoto, Arne Bargholz, Joshua Black, Pradipta Samanta, Wenla
 
 ## Documentation
 
-Interfacing to other programs
+### Interfacing to other programs:
 
-General-order coupled-cluster calculations
+MOLPRO   DALTON   CFOUR   GAMESS
 
-Internally-contracted multireference calculations
 
-Deriving and manipulating equations
+### General-order coupled-cluster calculations
+
+### Internally-contracted multireference calculations
+
+### Deriving and manipulating equations
