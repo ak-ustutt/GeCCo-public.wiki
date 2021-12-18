@@ -25,6 +25,9 @@ Mathias Hanauer, Yuri Aoto, Arne Bargholz, Joshua Black, Pradipta Samanta, Wenla
 
 [[Molpro-MRCC|Molpro Integration]]
 
+==== Command reference for GeCCo input file ====
+
+[[Input command|Command reference]]
 
 ==== Deriving and manipulating equations ====
 
@@ -32,4 +35,4 @@ Mathias Hanauer, Yuri Aoto, Arne Bargholz, Joshua Black, Pradipta Samanta, Wenla
 
 [[Tutorial]]
 
-[[Command reference]]
+[[Symbolic algebra commands|Command reference]]
