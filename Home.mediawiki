@@ -29,6 +29,8 @@ Mathias Hanauer, Yuri Aoto, Arne Bargholz, Joshua Black, Pradipta Samanta, Wenla
 
 [[Input keywords|Keyword reference]]
 
+[[More sample inputs|Sample inputs for supported methods]]
+
 ==== Deriving and manipulating equations ====
 
 [[Sample-Inputs-SymAlg|Sample Inputs]]
