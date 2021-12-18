@@ -17,7 +17,7 @@ C     0.00000000000000      0.00000000000000     -0.20720621662049
 H     1.63031799867323      0.00000000000000      1.10360310831025
 </pre>
 
-=== Sample Dalton input ===
+==== Sample Dalton input ====
 This input generates the required integrals on disk:
 
 DALTON.INP (for Hartree-Fock orbitals)
