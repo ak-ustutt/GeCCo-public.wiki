@@ -1,0 +1,75 @@
+=== Interface to DALTON ===
+
+The following has been tested on older versions (DALTON 2.0 and DALTON2011):
+
+==== Sample molecule input ====
+
+MOLECULE.INP
+<pre>
+BASIS
+Ahlrichs-VDZ
+CH2 in VDZ basis set
+CCSD(T)/cc-pCVQZ geometry (from "the book")
+    2    2X  Y      1.00D-18
+        6.    1
+C     0.00000000000000      0.00000000000000     -0.20720621662049
+        1.    1
+H     1.63031799867323      0.00000000000000      1.10360310831025
+</pre>
+
+=== Sample Dalton input ===
+This input generates the required integrals on disk:
+
+DALTON.INP (for Hartree-Fock orbitals)
+<pre>
+**DALTON INPUT
+.RUN WAVE FUNCTION
+.RUN RESPONSE
+**WAVE FUNCTIONS
+.SCF
+*SCF INPUT
+.THRESHOLD
+ 1D-10
+.DOUBLY OCC
+ 3 1 0 0 
+*TRANSFORMATION
+.FINAL LEVEL
+ 10
+**RESPONSE
+*END OF INPUT
+</pre>
+
+We need the files SIRIFC and MOTWOINT, all others can be discarded.
+
+DALTON.INP (for MCSCF orbitals):
+<pre>
+**DALTON INPUT
+.RUN WAVE FUNCTION
+.RUN RESPONSE
+**WAVE FUNCTIONS
+.SCF
+.MCSCF
+*SCF INPUT
+.THRESHOLD
+ 1D-10
+.DOUBLY OCC
+ 3 1 0 0 
+*CONFIGURATION
+.INACTIVE
+ 2 1 0 0
+.CAS SPACE
+ 1 0 1 0
+.ELECTRONS
+ 2
+.SYMMETRY
+ 1
+.SPIN MULTIPLI
+ 1
+*TRANSFORMATION
+.FINAL LEVEL
+ 10
+**RESPONSE
+*END OF INPUT
+</pre>
+
+Again, only the files SIRIFC and MOTWOINT are needed. If GeCCo finds them in the work-directory, it will automatically read all integrals and molecule information from them.
