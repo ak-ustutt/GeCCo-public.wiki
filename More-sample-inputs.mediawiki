@@ -1,0 +1,129 @@
+== Sample inputs ==
+
+=== CC2 ===
+<pre>
+method
+ CC maxexc=2,truncate=CC2
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+=== CCD ===
+<pre>
+method
+ CC minexc=2,maxexc=2
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+=== CCSD ===
+<pre>
+method
+ CC maxexc=2
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+=== CCSD(T) ===
+<pre>
+method
+ CC maxexc=2
+ CCPT
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+=== CCSDT-3 ===
+<pre>
+method
+ CC maxexc=3,truncate=CCSDT-3
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+=== CC3 ===
+<pre>
+method
+ CC maxexc=3,truncate=CC3
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+=== CCSDT and beyond ===
+<pre>
+method
+ CC maxexc=3
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+or any higher value for maxexc
+
+=== CC excitation energies ===
+
+<pre>
+method
+ CC maxexc=3
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ excitation msc=+1,sym=(0,0,1,0)
+ excitation msc=-1,sym=(0,0,1,0)
+ routes auto_opt=T
+</pre>
+Works for all methods above, except for CCSD(T); msc=+1 gives singlet excitation, msc=-1 triplet excitations; sym chooses the number of excitations per IRREP (assuming group of order 4 for this example)
+
+=== CC ionization energies ===
+<pre>
+method
+ CC maxexc=3
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ ionization sym=(2,1,1,0)
+ routes auto_opt=T
+</pre>
+Works for all methods above, except for CCSD(T); sym chooses the number of excitations per IRREP
+
+=== Uncontracted MRCISD ===
+<pre>
+method
+ MR cmaxexc=2,maxroot=3
+calculate
+ solve maxiter=50,conv=1d-6,maxsub=8
+ routes use_tr=t,auto_opt=T,spinadapt=3
+</pre>
+
+=== internally contracted MRCISD ===
+<pre>
+method
+ MR maxexc=2,pure_vv=T,prc_type=0,project=1
+ MRCI nroots=3
+calculate
+ solve maxiter=50,conv=1d-6,maxsub=8
+ routes sv_thresh=1d-6,use_tr=T,auto_opt=T,spinadapt=3
+</pre>
+
+=== internally contracted MRCCSD ===
+<pre>
+</pre>
+
+=== internally contracted MRCCSD(T) ===
+<pre>
+</pre>
+
+=== internally contracted MRCCSDT ===
+<pre>
+</pre>
+
+=== internally contracted MRCCSD excited states ===
+<pre>
+</pre>
+
+=== internally contracted MRCC2 excited states ===
+<pre>
+</pre>
