@@ -1,0 +1,39 @@
+== Keywords for GeCCo input file ==
+
+The input file can have the four sections 'general', 'orb_space', 'method', and 'calculate'.
+
+=== general ===
+==== <nowiki>memmax=<integer></nowiki> ====
+Virtual memory in words (default = 50 000 000 = 400 MB); overruled by external setting via Molpro interface
+==== <nowiki>da_block=<integer></nowiki> ====
+Block length (in kBytes) for direct access files (default = 32); must be kept the same for restarts
+==== form_test ====
+Only evaluate the formal algebra and quit without any actual numerical computations
+==== <nowiki>print=<integer></nowiki> ====
+Print level (default = 3); does not have a too large effect on the output file (but on the log file) currently.
+
+=== orb_space ===
+==== shell ====
+define an orbital shell, e.g. <pre> shell type=frozen def=(2,0,0,0)</pre> sub keywords:
+===== <nowiki>type=<type></nowiki> =====
+where <nowiki><type></nowiki> is one of 'frozen', 'actorb', 'deleted', 'occ', 'closed'
+====== frozen ======
+Freeze lowest (doubly occupied) orbitals; define either by 'def' or 'nfreeze', else orbitals with energy < 2.5 Hartree will be selected automatically
+====== deleted ======
+Remove highest virtual orbitals
+====== actorb ======
+Modify active space by either including virtual of excluding active orbitals (occupied orbitals cannot be added)
+====== occ ======
+define occupied orbitals (including core, inactive, active)
+====== closed ======
+define doubly occupied orbitals (including core and inactive)
+===== <nowiki>def=(<integer>,<integer>,...)</nowiki> =====
+Define shell (orbital number per IRREP)
+===== <nowiki>nfreeze=<integer></nowiki> =====
+Total number of orbitals to freeze (delete) for type=frozen or deleted
+===== <nowiki>nactel=<integer></nowiki> =====
+Number of active electrons for type=actorb
+
+=== method ===
+
+=== calculate ===
