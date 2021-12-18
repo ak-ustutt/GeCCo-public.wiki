@@ -38,6 +38,7 @@ closed,2,0,1,0;
 wf,,1,0}
 
 {cmrcc,triples=true}
+!{cmrcc,gecco,triples=true} ! in newer Molpro versions!
 e(1)=energy(1)
 proc(1)='icMRCCSD'
 e(2)=energy(2)
@@ -46,64 +47,118 @@ proc(2)='icMRCCSD(T)'
 table,proc,e
 </pre>
 
-===== Molpro commands and directives =====
+==== Running user-provided inputs within Molpro ====
 
-Further control over the orbital spaces is achieved with the usual directives:
+For non-standard icMRCC inputs and using other options implemented in GeCCo, you can also provide a list of separate inputs to be run.
+The syntax is:
+<pre>
+{cmrcc,input='file1.inp:file2.inp:file3.inp'}
+!{cmrcc,gecco,input='file1.inp:file2.inp:file3.inp'}  ! for newer Molpro versions
+</pre>
+where file1.inp etc. are GeCCo input files that should be placed in the same directory from where the Molpro calculation is started.
 
-; <nowiki>OCC, <integer> </nowiki> 
-: Specify number of occupied MOs. Default = taken from previous calculation
-; <nowiki>CLOSED, <integer> </nowiki> 
-:  Specify number of closed MOs. Default = taken from previous calculation
-; <nowiki>CORE, <integer> </nowiki> 
-:  Specify number of core MOs. Default = taken from previous calculation
-; <nowiki>WF,charge=<integer>,spin=<integer>,sym=<integer> </nowiki> 
-:  Specify charge, spin, symmetry etc. Default = taken from previous calculation
-; <nowiki>ORBITAL, <record.file> </nowiki> 
-: Dump record from which to load the MOs. If the orbitals are from a REGION command, then a zonally embedded icMRCC calculation is performed without further input. Default = Most recently accessed dump record.
+===== Example 1: icMRCCSD(T) =====
+An icMRCCSD(T) computation can also be started in this way:
 
-Note that the ''STATE'' directive is not currently supported. By default, GeCCo calculates the lowest energy state of the specified spin and spatial symmetry.
+Molpro input:
+<pre>
+memory,150,m
 
-== GeCCo options ==
-The following options can be specified from Molpro on the ''CMRCC'' command, and will control the behaviour of GeCCo. These options are not compatible with user defined input files (the ''input'' option) and will have no affect in these cases. If more control over the behavior of GeCCo is required, it is recommended to write an explicit GeCCo input file and use the ''input'' option.
+angstrom
 
-; <nowiki> ENERGY=<double> </nowiki>
-: Energy convergence threshold for GeCCo. Default=taken from Molpro (1.0e-6)
-; <nowiki> MAXIT=<integer> </nowiki>
-: Sets the `maxiter' option in GeCCo. Default=50
-; <nowiki> SVTHR=<double> </nowiki>
-: Sets the `svthr' option in GeCCo. Default=1.0d-7
-; <nowiki> MAXSUB=<integer> </nowiki>
-: Sets the `maxsub' option in GeCCo. Default=8.
-; <nowiki> SPINADAPT=<integer> </nowiki>
-: Sets the `spinadapt' option in GeCCo. Default=uses GeCCo internal defaults.
-; <nowiki> AUTO_OPT=<string> </nowiki>
-: Sets the `auto_opt' option in GeCCo, as either 'T' for true of 'F' for false. Default=T.
+geometry={
+c,0;
+h,1,rch;
+h,1,rch,2,hch;
+}
 
-== Restarting Calculations ==
-Restarting icMRCCSD and icMRCCSD(T) calculations is supported.
+basis=cc-pVDZ
 
-After an icMRCCSD calculation is completed, the GeCCo temporary files necessary to restart the doubles calculation are automatically saved to the directory ''wfu/CMRCC-%%$%%CALL_NAME''. The Molpro internal variable %%$%%CALL_NAME is a unique string specific to each call to ''CMRCC'', and ensures the restart files are not overwritten.  Specifically the ''ME_C0_list.da'', ''ME_T2fix_list.da'' and ''ME_Tfix_list.da'' files are saved.  
+rch=1.1
+hch=130
 
-An icMRCCSD calculation can then be restarted using the ''START_DBL_DIR'' or ''START_DBL_CALL_NAME'' options, described below. The latter is particularly useful for tracking a single state when scanning across a geometry, or during a geometry optimization. Furthermore a subsequent icMRCCSD(T) calculation can be run without having to redo the icMRCCSD stage, by using the ''START_TRP_DIR'' option.
+{multi;
+occ,3,1,1,0;
+closed,2,0,1,0;
+wf,,1,0}
 
-; <nowiki> SAVE_DBL = <logical> </nowiki>
-: Save the ''ME_C0_list.da'', ''ME_T2fix_list.da'' and ''ME_Tfix_list.da'' files generated after an icMRCCSD calculation, in ''wfu/CMRCC-%%$%%CALL_NAME/''. Default=true.
-; <nowiki>START_DBL_DIR = <string> </nowiki>
-: Restarts an icMRCCSD calculation. Uses the converged CI coefficients in the ''ME_C0_list.da'' file from a previous icMRCCSD calculation, as the initial CI coefficients in the current calculation. If ''START_DBL_DIR='EMPTY''' the calculation is not restarted. If ''START_DBL_DIR='other/path/''' Molpro looks for the restart files there. The path is relative to the Molpro 'wfu' directory, and should be enclosed in single quotes to preserve the case. Default='EMPTY'
-; <nowiki>START_DBL_CALL_NAME = <string> </nowiki> 
-: Restarts an icMRCCSD calculation, identified by its %%$%%CALL_NAME. If ''START_DBL_CALL_NAME = 'EMPTY''' the calculation is not restarted. If ''START_DBL_CALL_NAME = 'PREVIOUS''' restart from the most recent icMRCCSD calculation. If ''START_DBL_CALL_NAME = '%%$%%CALL_NAME''' restart from the calculation with this %%$%%CALL_NAME. Deafult = 'EMPTY'.
-; <nowiki>SAVE_TRP = <logical> </nowiki>
-: Save the GeCCo temporary files needed to calculate the triples correction. The files are saved in ''wfu/CMRCC-%%$%%CALL_NAME/''. Default=true.
-; <nowiki>START_TRP_DIR = <string> </nowiki>
-: Directory containing the files needed to restart an icMRCCSD(T) calculation from an icMRCCSD calculation. The path is relative to the Molpro 'wfu' directory. A new CASSCF calculation must be run prior to ''CMRCC'' to regenerate the integrals and MOs, however repeating the icMRCCSD calculation is not required. Note that the orientation of the molecule in the original and restarted calculations must be identical, including the direction of the axes. Default='EMPTY' and the calculation is not restarted.
-; <nowiki>START_DBL_LIST = <string> </nowiki>
-: Select whether to restart the reference, the amplitudes, or both. Options include: T, C0, and C0_T 
+{cmrcc,input='mrccsd.inp:mrcc-pt.inp'}
 
-If you wish to restart while using a gecco input file, you can use start_dbl_dir to point to the directory containing ME_C0_list.da/ME_T_list.da, and start_dbl_list to select which part of the calculation you wish to restart. You must also use the optref=T/restart=T options in the gecco input file.
+e(1)=energy(1)
+proc(1)='icMRCCSD'
+e(2)=energy(2)
+proc(2)='icMRCCSD(T)'
 
+table,proc,e
+</pre>
 
+mrccsd.inp:
+<pre>
+method
+ MR maxexc=2
+ MR excrestr=(0,0,1,1,1,1)
+ MR excrestr=(1,1,0,0,1,1)
+ MRCC maxcom_res=2,maxcom_en=4,set_up_T_corr=T
+calculate
+ solve maxiter=50,conv=1d-6,maxsub=8
+ routes maxbranch=4
+</pre>
+(This is specific for a CAS(2,2); remove the excrestr line for larger active spaces).
 
-This is an example for a CCSDTQ calculation 
+mrcc_pt.inp:
+<pre>
+method
+ MR maxexc=3,oldref=T,triples=B
+ MR excrestr=(0,0,1,1,1,1)
+ MR excrestr=(1,1,0,0,1,1)
+ MR excrestr=(2,2,1,1,2,2)
+ MR excrestr=(1,1,2,2,2,2)
+ MRCC maxcom_res=2,maxcom_en=4,Tfix=2,trunc_order=4
+calculate
+ routes maxbranch=4
+</pre>
+(again, CAS(2,2) specific)
+
+===== Example 2: CCSDTQ =====
+This is an example for a CCSDT and CCSDTQ calculation:
+<pre>
+memory,1000,m
+gprint,orbitals,civector
+
+basis=cc-pVDZ
+geometry={o; h,1,1.08; h,1,1.08,2,105}
+
+hf
+{cmrcc,gecco,input='ccsdt.inp:ccsdtq.inp'}
+proc(1)='CCSDT'
+e(1)=energy(1)
+proc(2)='CCSDTQ'
+e(2)=energy(2)
+proc(3)='Q inc'
+e(3)=e(2)-e(1)
+
+table,proc,e
+</pre>
+
+The required GeCCo input files are:
+
+ccsdt.inp:
+<pre>
+method
+ CC maxexc=3
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
+
+ccsdtq.inp
+<pre>
+method
+ CC maxexc=4
+calculate
+ solve non_linear method=diis,maxiter=35,conv=1d-10,maxsub=8
+ routes auto_opt=T
+</pre>
 
 
 === FCIDUMP interface ===
@@ -137,7 +192,10 @@ calculate
  solve non_linear optref=-3
  routes maxbranch=4,sv_thresh=1d-6
 </pre>
-The same definition for "occ", "closed" and "frozen" is used as in Molpro (note that the latter is usually called "core" in Molpro). Note also that in the above example the symmetry and the multiplicity of the wavefunction is explicitly set under the "MR" keyword.
+The same definition for "occ", "closed" and "frozen" is used as in Molpro (note that the latter is usually called "core" in Molpro). Note also that in the above example the symmetry and the multiplicity of the wavefunction is explicitly set under the "MR" keyword. Run GeCCo by
+<pre>
+gecco.x -m -l mrccsd.log mrccsd.inp > mrccsd.out &
+</pre>
 
 In principle, one can also use the frozen core choice of Molpro. Note that then all frozen orbitals are stripped from the FCIDUMP file and only appear as corrections to the core energy and the one-electron integrals. The numbering in GeCCo changes then (which might be confusing). The above example (giving the same icMRCCSD total energy) then is:
 
