@@ -27,7 +27,7 @@ Mathias Hanauer, Yuri Aoto, Arne Bargholz, Joshua Black, Pradipta Samanta, Wenla
 
 ==== Command reference for GeCCo input file ====
 
-[[Input command|Command reference]]
+[[Input keywords|Keyword reference]]
 
 ==== Deriving and manipulating equations ====
 
