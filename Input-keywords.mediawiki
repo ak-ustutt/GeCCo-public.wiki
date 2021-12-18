@@ -35,5 +35,53 @@ Total number of orbitals to freeze (delete) for type=frozen or deleted
 Number of active electrons for type=actorb
 
 === method ===
+Select a method
+
+==== CC ====
+Select single-reference coupled-cluster calculation (only implemented for closed-shell cases)
+===== <nowiki>maxexc=<integer></nowiki> =====
+Maximum excitation level (default=2); choose 3 for CCSDT, 4 for CCSDTQ, etc.
+===== <nowiki>minexc=<integer></nowiki> =====
+Minimum excitation level (default=1); choose 2 for omitting singles (anything else is possible but insane)
+===== <nowiki>truncate=<truncation></nowiki> =====
+"truncation" has the following possible values: "CC2" (requires maxexc=2), "CC3" and "CCSDT-3" (both require maxexc=3)
+
+==== MR ====
+Definitions for multireference calculations; see also MRCC section, the allocation of keywords to either section is not always well-chosen (sorry)
+===== <nowiki>maxroot=<integer></nowiki> =====
+number of roots to compute in reference space (CASCI)
+===== <nowiki>ciroot=<integer></nowiki> =====
+select root for subsequent correlation calculation
+===== <nowiki>maxexc=<integer></nowiki> =====
+maximum excitation level (default=2) for MRCC
+===== <nowiki>minexc=<integer></nowiki> =====
+minimum excitation level (default=1) for MRCC
+===== <nowiki>excrestr=(hmin,hmax,pmin,pmax,excmin,excmax)</nowiki> =====
+Allows detailed restrictions of the excitation manifold by an array with six elements: (hmin,hmax,pmin,pmax,excmin,excmax). The first four entries specify the excitation classes for which a restriction is given (by minimum/maximum number of hole/particle labels), the last two entries define a restriction to the excitation rank in those classes.
+
+==== MRCC ====
+select internally contracted MRCC
+===== <nowiki>maxcom_res=<integer></nowiki> =====
+commutator truncation for residual (default=2)
+===== <nowiki>maxcom_en</nowiki> =====
+commutator truncation for energy (default=2, recommended: 4)
+===== <nowiki>set_up_T_corr=<logcal></nowiki> =====
+set up amplitudes for subsequent use in (T) calculation (default=F); set to "T" if required
+
+==== MRCI ====
+select internally contracted CI
+===== <nowiki>nroots=<integer></nowiki> =====
+number of roots to calculate (default=1)
 
 === calculate ===
+
+==== solve ====
+
+===== conv =====
+===== maxiter =====
+===== maxsub =====
+==== properties ====
+==== excitation ====
+==== ionization ====
+==== routes ====
+==== interfaces ====
