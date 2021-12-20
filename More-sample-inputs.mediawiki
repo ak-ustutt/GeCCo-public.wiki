@@ -110,19 +110,72 @@ calculate
 
 === internally contracted MRCCSD ===
 <pre>
+method
+ MR maxexc=2
+ MRCC maxcom_res=2,maxcom_en=4
+calculate
+ solve maxiter=50,conv=1d-6,maxsub=8
+ routes maxbranch=4,sv_thresh=1d-6,spinadapt=3
+</pre>
+spinadapt=3 means full spin-adaptation (default, can be skipped);
+in case of convergence issues: try higher threshold for singular values (sv_thresh) 
+or deactivate dynamic update of redundant amplitudes (sv_fix=T in line "routes")
+
+Input for run without self-consistent update of reference space:
+<pre>
+method
+ MR maxexc=2
+ MRCC maxcom_res=2,maxcom_en=4
+calculate
+ solve maxiter=50,conv=1d-6,maxsub=8
+ solve non_linear optref=0
+ routes maxbranch=4,sv_thresh=1d-6,spinadapt=3
 </pre>
 
 === internally contracted MRCCSD(T) ===
+Currently, two subsequent runs are required:
 <pre>
+method
+ MR maxexc=2
+ MRCC maxcom_res=2,maxcom_en=4,set_up_T_corr=T
+calculate
+ solve maxiter=50,conv=1d-6,maxsub=8
+ routes maxbranch=4,sv_thresh=1d-6,spinadapt=3
+</pre>
+Note the "set_up_T_corr=T" option!
+<pre>
+method
+ MR maxexc=3,oldref=T,triples=B
+ MRCC maxcom_en=4,maxcom_res=2,Tfix=2,trunc_order=4
+calculate
+ solve maxiter=50,conv=1d-6
+ routes maxbranch=4,sv_thresh=1d-6,spinadapt=3
+</pre>
+The above includes T3 operators with up to 3 active indices; if up to 4 active indices are required, try:
+<pre>
+method
+ MR maxexc=3,oldref=T,triples=E
+ MRCC maxcom_en=4,maxcom_res=2,Tfix=2,trunc_order=4
+calculate
+ solve maxiter=50,conv=1d-6
+ routes maxbranch=4,sv_thresh=1d-6,spinadapt=3
 </pre>
 
-=== internally contracted MRCCSDT ===
-<pre>
-</pre>
 
 === internally contracted MRCCSD excited states ===
 <pre>
+method 
+ MRCC maxcom_en=4,maxcom_res=2
+ excite method=LR
+ MR sym=1,mult=1,ms=0
+calculate 
+ routes spinadapt=3,reo_factor=10,auto_opt=F
+ solve maxsub=100
+ non_linear optref=-3,maxiter=100
+ eigen maxiter=100
+ excitation sym=(4,0,2,0),mult=1
 </pre>
+"mult=N" is the multiplicity of the final state; for singlet references, both mult=1 and mult=3 is possible, otherwise, it is recommended to request only the same multiplicity as the reference state. "sym" has to be adapted as required
 
 === internally contracted MRCC2 excited states ===
 <pre>
